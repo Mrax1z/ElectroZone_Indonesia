@@ -846,3 +846,192 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }, 10000);
 });
+
+// Responsive Menu Toggle
+function toggleMobileMenu() {
+    const navMenu = document.getElementById('nav-menu');
+    navMenu.classList.toggle('active');
+}
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', function() {
+        const navMenu = document.getElementById('nav-menu');
+        if (window.innerWidth <= 767) {
+            navMenu.classList.remove('active');
+        }
+    });
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(e) {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    if (window.innerWidth <= 767) {
+        if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('active');
+        }
+    }
+});
+
+// Update cart layout based on screen size
+function updateCartLayout() {
+    const cartItems = document.querySelectorAll('.cart-item');
+    const isMobile = window.innerWidth <= 767;
+    
+    cartItems.forEach(item => {
+        if (isMobile) {
+            item.style.flexDirection = 'column';
+            item.style.alignItems = 'flex-start';
+            item.style.gap = '15px';
+            
+            const details = item.querySelector('.cart-item-details');
+            if (details) details.style.textAlign = 'center';
+            
+            const quantity = item.querySelector('.cart-item-quantity');
+            if (quantity) quantity.style.justifyContent = 'center';
+            
+            const total = item.querySelector('.cart-item-total');
+            if (total) total.style.textAlign = 'center';
+        } else {
+            item.style.flexDirection = 'row';
+            item.style.alignItems = 'center';
+            item.style.gap = '20px';
+            
+            const details = item.querySelector('.cart-item-details');
+            if (details) details.style.textAlign = 'left';
+            
+            const total = item.querySelector('.cart-item-total');
+            if (total) total.style.textAlign = 'right';
+        }
+    });
+}
+
+// Listen for window resize
+window.addEventListener('resize', function() {
+    updateCartLayout();
+    
+    // Close mobile menu on resize to larger screens
+    if (window.innerWidth > 767) {
+        const navMenu = document.getElementById('nav-menu');
+        navMenu.classList.remove('active');
+    }
+});
+
+// Mobile Menu Toggle
+function toggleMobileMenu() {
+    const navMenu = document.getElementById('nav-menu');
+    navMenu.classList.toggle('active');
+    
+    // Toggle hamburger icon
+    const hamburgerIcon = document.querySelector('#hamburger i');
+    if (navMenu.classList.contains('active')) {
+        hamburgerIcon.classList.remove('fa-bars');
+        hamburgerIcon.classList.add('fa-times');
+    } else {
+        hamburgerIcon.classList.remove('fa-times');
+        hamburgerIcon.classList.add('fa-bars');
+    }
+}
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        if (window.innerWidth <= 767) {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.remove('active');
+            
+            const hamburgerIcon = document.querySelector('#hamburger i');
+            hamburgerIcon.classList.remove('fa-times');
+            hamburgerIcon.classList.add('fa-bars');
+        }
+    });
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(e) {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    if (window.innerWidth <= 767) {
+        if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('active');
+            
+            const hamburgerIcon = document.querySelector('#hamburger i');
+            hamburgerIcon.classList.remove('fa-times');
+            hamburgerIcon.classList.add('fa-bars');
+        }
+    }
+});
+
+// Update cart layout for mobile
+function updateCartLayout() {
+    const cartItems = document.querySelectorAll('.cart-item');
+    const isMobile = window.innerWidth <= 767;
+    
+    cartItems.forEach(item => {
+        if (isMobile) {
+            item.style.flexDirection = 'column';
+            item.style.alignItems = 'center';
+            item.style.textAlign = 'center';
+            
+            const details = item.querySelector('.cart-item-details');
+            if (details) details.style.textAlign = 'center';
+            
+            const quantity = item.querySelector('.cart-item-quantity');
+            if (quantity) quantity.style.justifyContent = 'center';
+        }
+    });
+}
+
+// Handle window resize
+window.addEventListener('resize', function() {
+    updateCartLayout();
+    
+    // Reset mobile menu on larger screens
+    if (window.innerWidth > 767) {
+        const navMenu = document.getElementById('nav-menu');
+        navMenu.classList.remove('active');
+        
+        const hamburgerIcon = document.querySelector('#hamburger i');
+        hamburgerIcon.classList.remove('fa-times');
+        hamburgerIcon.classList.add('fa-bars');
+    }
+});
+
+// Update in DOMContentLoaded event
+document.addEventListener('DOMContentLoaded', function() {
+    // ... existing code ...
+    
+    // Add hamburger menu event listener
+    document.getElementById('hamburger').addEventListener('click', toggleMobileMenu);
+    
+    // Initialize cart layout
+    updateCartLayout();
+    
+    // Prevent zoom on double-tap for mobile
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function(event) {
+        const now = (new Date()).getTime();
+        if (now - lastTouchEnd <= 300) {
+            event.preventDefault();
+        }
+        lastTouchEnd = now;
+    }, false);
+    
+    // Touch feedback for buttons
+    document.querySelectorAll('button, .category-card, .product-card').forEach(element => {
+        element.addEventListener('touchstart', function() {
+            this.style.opacity = '0.8';
+        });
+        
+        element.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+        
+        element.addEventListener('touchcancel', function() {
+            this.style.opacity = '1';
+        });
+    });
+});
